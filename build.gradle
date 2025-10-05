@@ -1,0 +1,80 @@
+plugins {
+	id 'java'
+	id 'io.spring.dependency-management' version '1.1.7'
+	id 'war'
+}
+
+group = 'yandex.workshop'
+version = '0.0.1-SNAPSHOT'
+description = 'Project '
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+	maven { url = 'https://repo.spring.io/snapshot' }
+}
+
+dependencyManagement {
+	imports {
+		mavenBom "org.springframework:spring-framework-bom:6.2.11"
+	}
+}
+
+dependencies {
+	implementation 'org.springframework:spring-context'
+	implementation 'org.springframework:spring-webmvc'
+	implementation 'org.springframework:spring-core'
+	implementation 'org.springframework:spring-beans'
+
+	implementation 'org.springframework.data:spring-data-jdbc:3.5.4'
+	implementation 'org.springframework.data:spring-data-commons'
+	implementation 'org.springframework.data:spring-data-relational'
+
+	// DB
+	runtimeOnly 'org.postgresql:postgresql:42.7.3'
+
+	//Utils
+	compileOnly 'org.projectlombok:lombok:1.18.38'
+	annotationProcessor 'org.projectlombok:lombok:1.18.38'
+	implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+	annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+
+	// Журналы
+	implementation 'org.slf4j:jcl-over-slf4j:2.0.16'
+	implementation 'ch.qos.logback:logback-classic:1.5.19'
+
+	// Test
+	testImplementation 'org.junit.jupiter:junit-jupiter-api'
+	testImplementation 'org.springframework:spring-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+	//web
+	implementation 'javax.servlet:jstl:1.2'
+	compileOnly 'javax.servlet:javax.servlet-api:3.1.0'
+	compileOnly 'javax.servlet.jsp:jsp-api:2.2'
+
+	//web json-ответ
+	implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.2'
+	implementation 'com.fasterxml.jackson.datatype:jackson-datatype-joda:2.17.2'
+	implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-smile:2.18.3'
+
+	// Tomcat
+	implementation 'org.apache.tomcat.embed:tomcat-embed-core:10.1.24'
+	implementation 'org.apache.tomcat.embed:tomcat-embed-jasper:10.1.24'
+	implementation 'org.apache.tomcat.embed:tomcat-embed-logging-juli:10.1.24'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
