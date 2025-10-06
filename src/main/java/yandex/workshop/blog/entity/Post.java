@@ -18,10 +18,10 @@ public class Post {
     private List<String> tags;
 
     @Column("lick_count")
-    private Integer lickCount;
+    private Integer likesCount;
 
     @Column("comment_count")
-    private Integer commentCount;
+    private Integer commentsCount;
 
     private byte[] image;
 

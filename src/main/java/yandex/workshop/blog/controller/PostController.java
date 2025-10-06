@@ -43,7 +43,7 @@ public class PostController {
             .body(postService.savePost(postDTO));
     }
 
-    @PostMapping("/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<PostDTO> getPost(@PathVariable("id") Long id) {
 
         return ResponseEntity.ok(postService.getPostById(id));
@@ -85,10 +85,11 @@ public class PostController {
 
 
     @PostMapping("/{id}/comments")
-    public ResponseEntity<CommentDTO> addCommentToPost(@PathVariable("id") Long postId,
+    public ResponseEntity<CommentDTO> addCommentToPost(@PathVariable("id") String postId,
                                                     @RequestBody CommentDTO comment) {
+        Long id = Long.parseLong(postId);
         return ResponseEntity.ok()
-            .body(postService.addCommentToPost(postId, comment));
+            .body(postService.addCommentToPost(id, comment));
     }
 
     @PutMapping("/{id}/comments/{commentId}")
@@ -113,6 +114,10 @@ public class PostController {
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.IMAGE_JPEG);
+
+        if( imageBytes == null || imageBytes.length == 0) {
+            return ResponseEntity.ok().build();
+        }
 
         return ResponseEntity.ok()
             .headers(headers)

@@ -5,7 +5,7 @@ import yandex.workshop.blog.entity.Comment;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-10-04T21:13:02+0500",
+    date = "2025-10-06T17:21:18+0500",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.8 (Microsoft)"
 )
 public class CommentDTOMapperImpl implements CommentDTOMapper {

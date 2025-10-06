@@ -38,8 +38,8 @@ public class PostService {
 
     public PostDTO savePost(@NonNull PostDTO postDTO) {
         Post post = PostDTOMapper.INSTANCE.toEntity(postDTO);
-        post.setLickCount(0);
-        post.setCommentCount(0);
+        post.setLikesCount(0);
+        post.setCommentsCount(0);
         Post newPost = postRepository.save(post);
 
         return PostDTOMapper.INSTANCE.toDTO(newPost);
@@ -64,18 +64,18 @@ public class PostService {
     public Integer incrementLike(Long id) {
         Post post = postRepository.findById(id).orElseThrow(()->
             new IllegalArgumentException("No post with id " + id));
-        post.setLickCount(post.getLickCount() + 1);
+        post.setLikesCount(post.getLikesCount() + 1);
 
-        postRepository.incrementLickCount(id, post.getLickCount());
-        return post.getLickCount();
+        postRepository.incrementLickCount(id, post.getLikesCount());
+        return post.getLikesCount();
     }
 
     public void incrementCommentCount(Long id) {
         Post post = postRepository.findById(id).orElseThrow(()->
             new IllegalArgumentException("No post with id " + id));
-        post.setCommentCount(post.getCommentCount() + 1);
+        post.setCommentsCount(post.getCommentsCount() + 1);
 
-        postRepository.incrementCommentCount(id, post.getCommentCount());
+        postRepository.incrementCommentCount(id, post.getCommentsCount());
     }
 
     public List<Comment> getCommentsByPostId(Long postId) {
@@ -116,9 +116,9 @@ public class PostService {
         Post post = postRepository.findById(postId)
             .orElseThrow(() -> new NoSuchElementException("Post not found with id: " + postId));
 
-        if (post.getImage() == null) {
-            throw new NoSuchElementException("Post has no image");
-        }
+//        if (post.getImage() == null) {
+//            throw new NoSuchElementException("Post has no image");
+//        }
 
         return post.getImage();
 

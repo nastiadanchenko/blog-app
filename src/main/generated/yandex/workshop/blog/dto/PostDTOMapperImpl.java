@@ -7,7 +7,7 @@ import yandex.workshop.blog.entity.Post;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-10-04T19:48:51+0500",
+    date = "2025-10-06T21:23:21+0500",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.8 (Microsoft)"
 )
 public class PostDTOMapperImpl implements PostDTOMapper {
@@ -23,8 +23,8 @@ public class PostDTOMapperImpl implements PostDTOMapper {
         postDTO.setId( entity.getId() );
         postDTO.setTitle( entity.getTitle() );
         postDTO.setText( entity.getText() );
-        postDTO.setLickCount( entity.getLickCount() );
-        postDTO.setCommentCount( entity.getCommentCount() );
+        postDTO.setLikesCount( entity.getLikesCount() );
+        postDTO.setCommentsCount( entity.getCommentsCount() );
         List<String> list = entity.getTags();
         if ( list != null ) {
             postDTO.setTags( new ArrayList<String>( list ) );
@@ -44,8 +44,8 @@ public class PostDTOMapperImpl implements PostDTOMapper {
         post.setId( dto.getId() );
         post.setTitle( dto.getTitle() );
         post.setText( dto.getText() );
-        post.setLickCount( dto.getLickCount() );
-        post.setCommentCount( dto.getCommentCount() );
+        post.setLikesCount( dto.getLikesCount() );
+        post.setCommentsCount( dto.getCommentsCount() );
         List<String> list = dto.getTags();
         if ( list != null ) {
             post.setTags( new ArrayList<String>( list ) );

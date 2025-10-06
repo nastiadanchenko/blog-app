@@ -16,8 +16,8 @@ public class PostDTO {
     private String title;
     private String text;
     private List<String> tags;
-    private Integer lickCount;
-    private Integer commentCount;
+    private Integer likesCount;
+    private Integer commentsCount;
 
 
 }

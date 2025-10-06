@@ -14,8 +14,8 @@ public interface PostDTOMapper {
         @Mapping(target = "id", source = "id"),
         @Mapping(target = "title", source = "title"),
         @Mapping(target = "text", source = "text"),
-        @Mapping(target = "lickCount", source = "lickCount"),
-        @Mapping(target = "commentCount", source = "commentCount"),
+        @Mapping(target = "likesCount", source = "likesCount"),
+        @Mapping(target = "commentsCount", source = "commentsCount"),
         @Mapping(target = "tags", source = "tags")
     })
     PostDTO toDTO(Post entity);
@@ -25,8 +25,8 @@ public interface PostDTOMapper {
         @Mapping(target = "id", source = "id"),
         @Mapping(target = "title", source = "title"),
         @Mapping(target = "text", source = "text"),
-        @Mapping(target = "lickCount", source = "lickCount"),
-        @Mapping(target = "commentCount", source = "commentCount"),
+        @Mapping(target = "likesCount", source = "likesCount"),
+        @Mapping(target = "commentsCount", source = "commentsCount"),
         @Mapping(target = "tags", source = "tags"),
     })
     Post toEntity(PostDTO dto);
