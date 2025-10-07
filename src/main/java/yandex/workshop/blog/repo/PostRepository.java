@@ -25,14 +25,33 @@ public interface PostRepository extends CrudRepository<Post, Long> {
     @Query ("UPDATE posts SET image = :image WHERE id = :id")
     void updateImageById(@NonNull @Param("id") Long id, @Param("image") byte @NonNull [] image);
 
-    @Query("SELECT count(*) FROM posts WHERE LOWER(title) LIKE LOWER(CONCAT('%', :search, '%')) " +
-        "OR LOWER(text) LIKE LOWER(CONCAT('%', :search, '%'))")
-    long countBySearch(@Param("search") String search);
+    @Query("""
+    SELECT COUNT(*) FROM posts
+    WHERE
+        (:search = '' OR LOWER(title) LIKE LOWER(CONCAT('%', :search, '%')))
+        AND (
+            :tags IS NULL
+            OR cardinality(CAST(:tags AS text[])) = 0
+            OR tags @> CAST(:tags AS text[])
+        )
+    """)
+    long countBySearch(@Param("search") String search,
+                       @Param("tags") String[] tags);
 
-    @Query("SELECT * FROM posts WHERE LOWER(title) LIKE LOWER(CONCAT('%', :search, '%')) " +
-        "OR LOWER(text) LIKE LOWER(CONCAT('%', :search, '%')) " +
-        "ORDER BY id LIMIT :pageSize OFFSET :pageNumber")
+    @Query("""
+        SELECT * FROM posts
+        WHERE
+            (:search = '' OR LOWER(title) LIKE LOWER(CONCAT('%', :search, '%')))
+            AND (
+                :tags IS NULL
+                OR cardinality(CAST(:tags AS text[])) = 0
+                OR tags @> CAST(:tags AS text[])
+            )
+        ORDER BY id
+        LIMIT :pageSize OFFSET :offset
+    """)
     List<Post> findBySearch(@Param("search") String search,
-                            @Param("pageNumber") int pageNumber,
+                            @Param("tags") String[] tags,
+                            @Param("offset") int offset,
                             @Param("pageSize") int pageSize);
 }
