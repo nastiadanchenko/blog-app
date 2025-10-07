@@ -1,6 +1,8 @@
 package yandex.workshop.blog.service;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
@@ -31,7 +33,7 @@ public class PostService {
     }
 
     public PostDTO getPostById(@NonNull Long id) {
-        Post post = postRepository.findById(id).orElseThrow(()->
+        Post post = postRepository.findById(id).orElseThrow(() ->
             new IllegalArgumentException("No post with id " + id));
         return PostDTOMapper.INSTANCE.toDTO(post);
     }
@@ -46,7 +48,7 @@ public class PostService {
     }
 
     public PostDTO updatePost(@NonNull PostDTO postDTO, @NonNull Long postId) {
-        Post post = postRepository.findById(postId).orElseThrow(()->
+        Post post = postRepository.findById(postId).orElseThrow(() ->
             new IllegalArgumentException("No post with id " + postId));
         post.setTitle(postDTO.getTitle());
         post.setText(postDTO.getText());
@@ -62,7 +64,7 @@ public class PostService {
     }
 
     public Integer incrementLike(Long id) {
-        Post post = postRepository.findById(id).orElseThrow(()->
+        Post post = postRepository.findById(id).orElseThrow(() ->
             new IllegalArgumentException("No post with id " + id));
         post.setLikesCount(post.getLikesCount() + 1);
 
@@ -71,27 +73,32 @@ public class PostService {
     }
 
     public void incrementCommentCount(Long id) {
-        Post post = postRepository.findById(id).orElseThrow(()->
+        Post post = postRepository.findById(id).orElseThrow(() ->
             new IllegalArgumentException("No post with id " + id));
         post.setCommentsCount(post.getCommentsCount() + 1);
 
         postRepository.incrementCommentCount(id, post.getCommentsCount());
     }
 
-    public List<Comment> getCommentsByPostId(Long postId) {
-        return commentRepository.findAllByPostId(postId);
+    public List<CommentDTO> getCommentsByPostId(Long postId) {
+
+        return commentRepository.findAllByPostId(postId)
+            .stream()
+            .map(CommentDTOMapper.INSTANCE::toDTO)
+            .collect(Collectors.toList());
     }
 
-    public Comment getCommentById(Long commentId) {
-        return commentRepository.findById(commentId).orElseThrow(()->
-            new IllegalArgumentException("No comment with id " + commentId));
+    public CommentDTO getCommentById(Long commentId) {
+        return CommentDTOMapper.INSTANCE.toDTO(
+            commentRepository.findById(commentId).orElseThrow(() ->
+            new IllegalArgumentException("No comment with id " + commentId)));
     }
 
     public CommentDTO addCommentToPost(@NonNull Long postId, @NonNull CommentDTO commentDTO) {
         if (!commentDTO.postId.equals(postId)) {
             throw new IllegalArgumentException("Post id in path and in body must be the same");
         }
-        Post post = postRepository.findById(postId).orElseThrow(()->
+        Post post = postRepository.findById(postId).orElseThrow(() ->
             new IllegalArgumentException("No post with id " + postId));
 
         Comment newComment = commentRepository.save(CommentDTOMapper.INSTANCE.toEntity(commentDTO));
@@ -102,7 +109,7 @@ public class PostService {
 
     public CommentDTO updateComment(@NonNull Long postId, @NonNull Long commentId, @NonNull CommentDTO commentDTO) {
 
-        Comment comment =commentRepository.save(CommentDTOMapper.INSTANCE.toEntity(commentDTO));
+        Comment comment = commentRepository.save(CommentDTOMapper.INSTANCE.toEntity(commentDTO));
         return CommentDTOMapper.INSTANCE.toDTO(comment);
     }
 
@@ -115,11 +122,6 @@ public class PostService {
     public byte[] getPostImage(@NonNull Long postId) {
         Post post = postRepository.findById(postId)
             .orElseThrow(() -> new NoSuchElementException("Post not found with id: " + postId));
-
-//        if (post.getImage() == null) {
-//            throw new NoSuchElementException("Post has no image");
-//        }
-
         return post.getImage();
 
     }
@@ -132,14 +134,29 @@ public class PostService {
         }
     }
 
-    public PostListResponseDTO getPosts(String search, int pageNumber, int pageSize) {
-        long totalCount = postRepository.countBySearch(search);
+    public PostListResponseDTO searchPosts(String search, int pageNumber, int pageSize) {
+        List<String> tags = new ArrayList<>();
+        StringBuilder titleSearch = new StringBuilder();
+
+        Arrays.stream(search.trim().split("\\s+")).forEach(word -> {
+            if (word.startsWith("#") && word.length() > 1) {
+                tags.add(word.substring(1).toLowerCase());
+            } else if (!word.isBlank()) {
+                if (titleSearch.length() > 0) {
+                    titleSearch.append(" ");
+                }
+                titleSearch.append(word.toLowerCase());
+            }
+        });
+
+        long totalCount = postRepository.countBySearch(titleSearch.toString(), tags.toArray(new String[0]));
         int lastPage = (int) Math.ceil((double) totalCount / pageSize);
 
         boolean hasPrev = pageNumber > 1;
         boolean hasNext = pageNumber < lastPage;
+        int offset = (pageNumber - 1) * pageSize;
 
-        List<Post> posts = postRepository.findBySearch(search, pageNumber, pageSize);
+        List<Post> posts = postRepository.findBySearch(titleSearch.toString(), tags.toArray(new String[0]),  offset, pageSize);
 
         List<PostDTO> postDTOs = posts.stream()
             .map(PostDTOMapper.INSTANCE::toDTO)
@@ -156,8 +173,12 @@ public class PostService {
     }
 
     private String shortenText(String text) {
-        if (text == null) return "";
-        if (text.length() <= TEXT_PREVIEW_LENGTH) return text;
+        if (text == null) {
+            return "";
+        }
+        if (text.length() <= TEXT_PREVIEW_LENGTH) {
+            return text;
+        }
         return text.substring(0, TEXT_PREVIEW_LENGTH) + "…";
     }
 }
