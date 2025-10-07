@@ -34,7 +34,7 @@ public class PostController {
                                                            @RequestParam("pageNumber") int pageNumber,
                                                            @RequestParam("pageSize") int pageSize) {
 
-        return ResponseEntity.ok(postService.getPosts(search, pageNumber, pageSize));
+        return ResponseEntity.ok(postService.searchPosts(search, pageNumber, pageSize));
     }
 
     @PostMapping("")
@@ -71,13 +71,13 @@ public class PostController {
     }
 
     @GetMapping("/{id}/comments")
-    public ResponseEntity<List<Comment>>getPostComments(@PathVariable("id") Long postId) {
+    public ResponseEntity<List<CommentDTO>>getPostComments(@PathVariable("id") Long postId) {
         return ResponseEntity.ok()
             .body(postService.getCommentsByPostId(postId));
     }
 
     @GetMapping("/{id}/comments/{commentId}")
-    public ResponseEntity<Comment> getPostCommentById(@PathVariable("id") Long postId,
+    public ResponseEntity<CommentDTO> getPostCommentById(@PathVariable("id") Long postId,
                                                       @PathVariable("commentId") Long commentId) {
         return ResponseEntity.ok()
             .body(postService.getCommentById(commentId));
