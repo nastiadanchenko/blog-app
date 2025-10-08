@@ -19,11 +19,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.web.multipart.MultipartFile;
 import yandex.workshop.blog.dto.CommentDTO;
 import yandex.workshop.blog.dto.PostDTO;
@@ -34,21 +32,16 @@ import yandex.workshop.blog.repo.CommentRepository;
 import yandex.workshop.blog.repo.PostRepository;
 import yandex.workshop.blog.service.PostService;
 
-@ExtendWith(SpringExtension.class)
-@ContextConfiguration(classes = TestConfig.class)
 public class PostServiceTest {
-
-    @Autowired
+    @Mock
     private PostRepository postRepository;
 
-    @Autowired
+    @Mock
     private CommentRepository commentRepository;
 
-
     private MultipartFile multipartFile = mock(MultipartFile.class);
-    ;
 
-    @Autowired
+    @InjectMocks
     private PostService postService;
 
     @BeforeEach

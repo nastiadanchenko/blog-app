@@ -43,16 +43,13 @@ dependencies {
 
 	// DB
 	runtimeOnly 'org.postgresql:postgresql:42.7.3'
+	testImplementation 'com.h2database:h2:2.2.224'
 
 	//Utils
 	compileOnly 'org.projectlombok:lombok:1.18.38'
 	annotationProcessor 'org.projectlombok:lombok:1.18.38'
 	implementation 'org.mapstruct:mapstruct:1.5.5.Final'
 	annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
-
-	// Журналы
-	implementation 'org.slf4j:jcl-over-slf4j:2.0.16'
-	implementation 'ch.qos.logback:logback-classic:1.5.19'
 
 	// Test
 	testImplementation 'org.springframework:spring-test:6.2.11'
@@ -64,20 +61,18 @@ dependencies {
 	testImplementation 'org.hamcrest:hamcrest:2.2'
 	testImplementation 'com.jayway.jsonpath:json-path:2.8.0'
 
-	//web
-	implementation 'javax.servlet:jstl:1.2'
-	compileOnly 'javax.servlet:javax.servlet-api:3.1.0'
-	compileOnly 'javax.servlet.jsp:jsp-api:2.2'
 
-	//web json-ответ
+
+	//web
+	providedCompile 'jakarta.servlet:jakarta.servlet-api:6.0.0'
+	providedCompile 'jakarta.servlet.jsp:jakarta.servlet.jsp-api:3.0.0'
+	implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:2.0.0'
+	runtimeOnly 'org.glassfish.web:jakarta.servlet.jsp.jstl:2.0.0'
+
+	//web json-�����
 	implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.2'
 	implementation 'com.fasterxml.jackson.datatype:jackson-datatype-joda:2.17.2'
 	implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-smile:2.18.3'
-
-	// Tomcat
-	implementation 'org.apache.tomcat.embed:tomcat-embed-core:10.1.24'
-	implementation 'org.apache.tomcat.embed:tomcat-embed-jasper:10.1.24'
-	implementation 'org.apache.tomcat.embed:tomcat-embed-logging-juli:10.1.24'
 
 }
 

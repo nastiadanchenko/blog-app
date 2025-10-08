@@ -1,7 +1,6 @@
 package yandex.workshop.blog.repo;
 
 import java.util.List;
-import java.util.Optional;
 import lombok.NonNull;
 import org.springframework.data.jdbc.repository.query.Modifying;
 import org.springframework.data.jdbc.repository.query.Query;

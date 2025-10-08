@@ -7,7 +7,7 @@ import yandex.workshop.blog.entity.Post;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-10-06T21:23:21+0500",
+    date = "2025-10-08T20:24:57+0500",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.8 (Microsoft)"
 )
 public class PostDTOMapperImpl implements PostDTOMapper {

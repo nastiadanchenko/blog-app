@@ -17,7 +17,6 @@ import org.springframework.web.multipart.MultipartFile;
 import yandex.workshop.blog.dto.CommentDTO;
 import yandex.workshop.blog.dto.PostDTO;
 import yandex.workshop.blog.dto.PostListResponseDTO;
-import yandex.workshop.blog.entity.Comment;
 import yandex.workshop.blog.service.PostService;
 
 @RestController

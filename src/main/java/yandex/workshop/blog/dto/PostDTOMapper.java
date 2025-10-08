@@ -27,7 +27,7 @@ public interface PostDTOMapper {
         @Mapping(target = "text", source = "text"),
         @Mapping(target = "likesCount", source = "likesCount"),
         @Mapping(target = "commentsCount", source = "commentsCount"),
-        @Mapping(target = "tags", source = "tags"),
+        @Mapping(target = "tags", source = "tags")
     })
     Post toEntity(PostDTO dto);
 }
