@@ -12,6 +12,30 @@
 * JUnit 5, Mockito
 * Gradle
 
+### Структура проекта
+    src/
+    ├── main/
+    │   ├── java/yandex/workshop/blog
+    │   │   ├── controller/             # Контроллеры Spring MVC (REST API endpoints)
+    │   │   ├── dto/                    # Data Transfer Objects (DTO) — объекты для передачи данных между слоями
+    │   │   ├── entity/                 # Spring Data JDBC сущности (Entity-классы)
+    │   │   ├── repo/                   # Репозитории (CrudRepository, Query)
+    │   │   └── service/                # Сервисы бизнес-логики
+    │   └── resources/
+    │       ├── application.yml         # Конфигурация Spring Framwork
+    │       ├── schema.sql              # SQL схема для Postgres 
+    │       └── webapp/
+    │           └── WEB-INF/
+    │               ├── spring/
+    │               │   └── applicationContext.xml     # Конфигурация Spring контекста
+    │               └── web.xml                        # Конфигурация web приложения (DispatcherServlet и др.)
+    │
+    └── test/                      
+        ├── java/yandex/workshop/blog/
+        └── resources/
+            ├── test-application.yml    # Конфигурация для тесттов
+            └── test-schema.sql         # SQL схема для тестирования в H2 
+
 ### Сборка
 
 Для сборки используется Gradle.
