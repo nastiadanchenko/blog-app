@@ -11,18 +11,25 @@ import org.springframework.data.relational.core.mapping.Table;
 public class Post {
 
     @Id
+    @Column("id")
     private Long id;
+
+    @Column("title")
     private String title;
+
+    @Column("text")
     private String text;
 
+    @Column("tags")
     private List<String> tags;
 
-    @Column("lick_count")
+    @Column("likes_count")
     private Integer likesCount;
 
     @Column("comment_count")
     private Integer commentsCount;
 
+    @Column("image")
     private byte[] image;
 
 }

@@ -10,9 +10,12 @@ import org.springframework.data.relational.core.mapping.Table;
 public class Comment {
 
     @Id
+    @Column("id")
     public Long id;
 
     @Column("post_id")
     public Long postId;
+
+    @Column("text")
     public String text;
 }

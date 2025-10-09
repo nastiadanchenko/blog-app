@@ -4,7 +4,7 @@ create table if not exists posts (
     text            text not null,
     tags            text[],
     comment_count   bigint not null default 0,
-    lick_count      bigint not null default 0,
+    likes_count      bigint not null default 0,
     picture_url     varchar(255),
     image           bytea
 );

@@ -13,7 +13,7 @@ import yandex.workshop.blog.entity.Post;
 public interface PostRepository extends CrudRepository<Post, Long> {
 
     @Modifying
-    @Query("UPDATE posts SET lick_count = :count WHERE id = :id")
+    @Query("UPDATE posts SET likes_count = :count WHERE id = :id")
     void incrementLickCount(@NonNull @Param("id") Long id, @NonNull @Param("count") Integer count);
 
     @Modifying
