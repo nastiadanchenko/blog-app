@@ -50,9 +50,9 @@ public class PostService {
     public PostDTO updatePost(@NonNull PostDTO postDTO, @NonNull Long postId) {
         Post post = postRepository.findById(postId).orElseThrow(() ->
             new IllegalArgumentException("No post with id " + postId));
-        post.setTitle(postDTO.getTitle());
-        post.setText(postDTO.getText());
-        post.setTags(postDTO.getTags());
+        post.setTitle(postDTO.title());
+        post.setText(postDTO.text());
+        post.setTags(postDTO.tags());
 
         Post newPost = postRepository.save(post);
         return PostDTOMapper.INSTANCE.toDTO(newPost);
@@ -63,7 +63,7 @@ public class PostService {
         postRepository.deleteById(id);
     }
 
-    public Integer incrementLike(Long id) {
+    public Integer incrementLikeCount(Long id) {
         Post post = postRepository.findById(id).orElseThrow(() ->
             new IllegalArgumentException("No post with id " + id));
         post.setLikesCount(post.getLikesCount() + 1);
@@ -95,7 +95,7 @@ public class PostService {
     }
 
     public CommentDTO addCommentToPost(@NonNull Long postId, @NonNull CommentDTO commentDTO) {
-        if (!commentDTO.postId.equals(postId)) {
+        if (!commentDTO.postId().equals(postId)) {
             throw new IllegalArgumentException("Post id in path and in body must be the same");
         }
         Post post = postRepository.findById(postId).orElseThrow(() ->
@@ -142,7 +142,7 @@ public class PostService {
             if (word.startsWith("#") && word.length() > 1) {
                 tags.add(word.substring(1).toLowerCase());
             } else if (!word.isBlank()) {
-                if (titleSearch.length() > 0) {
+                if (!titleSearch.isEmpty()) {
                     titleSearch.append(" ");
                 }
                 titleSearch.append(word.toLowerCase());
@@ -159,8 +159,8 @@ public class PostService {
         List<Post> posts = postRepository.findBySearch(titleSearch.toString(), tags.toArray(new String[0]),  offset, pageSize);
 
         List<PostDTO> postDTOs = posts.stream()
+            .peek(post -> post.setText(shortenText(post.getText())))
             .map(PostDTOMapper.INSTANCE::toDTO)
-            .peek(postDTO -> postDTO.setText(shortenText(postDTO.getText())))
             .collect(Collectors.toList());
 
         PostListResponseDTO response = new PostListResponseDTO();
