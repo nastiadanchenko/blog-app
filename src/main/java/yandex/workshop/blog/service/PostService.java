@@ -34,7 +34,7 @@ public class PostService {
 
     public PostDTO getPostById(@NonNull Long id) {
         Post post = postRepository.findById(id).orElseThrow(() ->
-            new IllegalArgumentException("No post with id " + id));
+            new NoSuchElementException("No post with id " + id));
         return PostDTOMapper.INSTANCE.toDTO(post);
     }
 
@@ -49,7 +49,7 @@ public class PostService {
 
     public PostDTO updatePost(@NonNull PostDTO postDTO, @NonNull Long postId) {
         Post post = postRepository.findById(postId).orElseThrow(() ->
-            new IllegalArgumentException("No post with id " + postId));
+            new NoSuchElementException("No post with id " + postId));
         post.setTitle(postDTO.title());
         post.setText(postDTO.text());
         post.setTags(postDTO.tags());
@@ -65,7 +65,7 @@ public class PostService {
 
     public Integer incrementLikeCount(Long id) {
         Post post = postRepository.findById(id).orElseThrow(() ->
-            new IllegalArgumentException("No post with id " + id));
+            new NoSuchElementException("No post with id " + id));
         post.setLikesCount(post.getLikesCount() + 1);
 
         postRepository.incrementLikesCount(id, post.getLikesCount());
@@ -74,7 +74,7 @@ public class PostService {
 
     public void incrementCommentCount(Long id) {
         Post post = postRepository.findById(id).orElseThrow(() ->
-            new IllegalArgumentException("No post with id " + id));
+            new NoSuchElementException("No post with id " + id));
         post.setCommentsCount(post.getCommentsCount() + 1);
 
         postRepository.incrementCommentCount(id, post.getCommentsCount());
@@ -91,7 +91,7 @@ public class PostService {
     public CommentDTO getCommentById(Long commentId) {
         return CommentDTOMapper.INSTANCE.toDTO(
             commentRepository.findById(commentId).orElseThrow(() ->
-            new IllegalArgumentException("No comment with id " + commentId)));
+            new NoSuchElementException("No comment with id " + commentId)));
     }
 
     public CommentDTO addCommentToPost(@NonNull Long postId, @NonNull CommentDTO commentDTO) {
@@ -99,7 +99,7 @@ public class PostService {
             throw new IllegalArgumentException("Post id in path and in body must be the same");
         }
         Post post = postRepository.findById(postId).orElseThrow(() ->
-            new IllegalArgumentException("No post with id " + postId));
+            new NoSuchElementException("No post with id " + postId));
 
         Comment newComment = commentRepository.save(CommentDTOMapper.INSTANCE.toEntity(commentDTO));
 
