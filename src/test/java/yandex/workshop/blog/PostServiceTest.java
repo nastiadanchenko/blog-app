@@ -15,13 +15,15 @@ import java.io.IOException;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.boot.test.autoconfigure.webservices.server.WebServiceServerTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.web.multipart.MultipartFile;
 import yandex.workshop.blog.dto.CommentDTO;
 import yandex.workshop.blog.dto.PostDTO;
@@ -32,6 +34,8 @@ import yandex.workshop.blog.repo.CommentRepository;
 import yandex.workshop.blog.repo.PostRepository;
 import yandex.workshop.blog.service.PostService;
 
+@DisplayName("Тесты для PostService")
+@ExtendWith(MockitoExtension.class)
 public class PostServiceTest {
     @Mock
     private PostRepository postRepository;
@@ -43,11 +47,6 @@ public class PostServiceTest {
 
     @InjectMocks
     private PostService postService;
-
-    @BeforeEach
-    void setUp() {
-        MockitoAnnotations.openMocks(this);
-    }
 
     @Nested
     @DisplayName("Тесты для методов результатом которых является PostDTO или PostListResponseDTO")
@@ -65,7 +64,7 @@ public class PostServiceTest {
 
             PostDTO dto = postService.getPostById(1L);
 
-            assertEquals("Test title", post.getTitle(), dto.getTitle());
+            assertEquals("Test title", post.getTitle(), dto.title());
         }
 
         @Test
@@ -79,8 +78,14 @@ public class PostServiceTest {
         @Test
         @DisplayName("savePost() — должен сохранять пост и вернуть DTO")
         void savePost_success() {
-            PostDTO dto = new PostDTO();
-            dto.setTitle("New post");
+            PostDTO dto = new PostDTO(
+                1L,
+                "New post",
+                "Updated text",
+                List.of("tag1", "tag2"),
+                0,
+                0
+            );
 
             Post post = new Post();
             post.setId(10L);
@@ -90,7 +95,7 @@ public class PostServiceTest {
 
             PostDTO result = postService.savePost(dto);
 
-            assertEquals("New post id", 10L, result.getId());
+            assertEquals("New post id", 10L, result.id());
             verify(postRepository).save(any(Post.class));
         }
 
@@ -109,13 +114,17 @@ public class PostServiceTest {
             when(postRepository.findById(1L)).thenReturn(Optional.of(existing));
             when(postRepository.save(any(Post.class))).thenReturn(updated);
 
-            PostDTO dto = new PostDTO();
-            dto.setTitle("New title");
-            dto.setText("Updated text");
+            PostDTO dto = new PostDTO(
+                1L,
+                "New title",
+                "Updated text",
+                List.of("tag1", "tag2"),
+                0,
+                0);
 
             PostDTO result = postService.updatePost(dto, 1L);
 
-            assertEquals("New title", dto.getTitle(), result.getTitle());
+            assertEquals("New title", dto.title(), result.title());
             verify(postRepository).save(existing);
         }
 
@@ -142,7 +151,7 @@ public class PostServiceTest {
 
             when(postRepository.findById(1L)).thenReturn(Optional.of(post));
 
-            Integer newCount = postService.incrementLike(1L);
+            Integer newCount = postService.incrementLikeCount(1L);
 
             assertEquals("Likes count ", 4, newCount);
             verify(postRepository).incrementLickCount(1L, 4);
@@ -275,8 +284,8 @@ public class PostServiceTest {
 
             // проверяем DTO содержимое
             PostDTO first = response.getPosts().get(0);
-            assertEquals("Title post", "Spring Boot Guide", first.getTitle());
-            assertNotNull(first.getText());
+            assertEquals("Title post", "Spring Boot Guide", first.title());
+            assertNotNull(first.text());
         }
 
         @Test
@@ -304,6 +313,7 @@ public class PostServiceTest {
             post.setTitle("Title");
             post.setText("Text");
             post.setTags(List.of());
+
             when(postRepository.countBySearch("test", new String[0])).thenReturn(50L);
             when(postRepository.findBySearch("test", new String[0], 10, 5))
                 .thenReturn(List.of(post));
