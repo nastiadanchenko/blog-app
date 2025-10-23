@@ -4,13 +4,12 @@
 
 ### Технологии
 * Java 21
-* Spring Framework 6.2.11 (Spring Web MVC, Spring Data JDBC)
-* Jakarta Servlet API
+* Spring Boot 3.5.6 (Spring Web MVC, Spring Data JDBC)
 * PostgreSQL
 * Lombok
 * MapStruct
 * JUnit 5, Mockito
-* Gradle
+* Maven
 
 ### Структура проекта
     src/
@@ -24,30 +23,35 @@
     │   └── resources/
     │       ├── application.yml         # Конфигурация Spring Framwork
     │       ├── schema.sql              # SQL схема для Postgres 
-    │       └── webapp/
-    │           └── WEB-INF/
-    │               ├── spring/
-    │               │   └── applicationContext.xml     # Конфигурация Spring контекста
-    │               └── web.xml                        # Конфигурация web приложения (DispatcherServlet и др.)
+    │       └── data.sql                # Начальные данные для Postgres
     │
     └── test/                      
-        ├── java/yandex/workshop/blog/
+        ├── java/yandex/workshop/blog/  # Тесты для контроллеров, сервисов и репозиториев
         └── resources/
-            ├── test-application.yml    # Конфигурация для тесттов
             └── test-schema.sql         # SQL схема для тестирования в H2 
 
 ### Сборка
 
-Для сборки используется Gradle.
+Для сборки и упаковки используется Spring Boot Maven Plugin.
 
 Соберите проект:
 
-    ./gradlew clean build
+    mvn clean spring-boot:repackage
 
 
-Это создаст .war файл в директории:
+Это создаст .jar файл в директории:
 
-    build/libs/yandex-workshop-0.0.1-SNAPSHOT.war
+    target/blog-app-0.0.1-SNAPSHOT.jar
+
+### Запуск приложения
+
+Запустите приложение командой:
+
+    java -jar target/blog-app-0.0.1-SNAPSHOT.jar
+
+или
+
+    mvn spring-boot:run
 
 ### Запуск тестов
 
@@ -55,12 +59,12 @@
 
 Запуск всех тестов:
 
-    ./gradlew test
+    mvn test
 
 
 Результаты тестов будут доступны в:
 
-    build/reports/tests/test/index.html
+    target/surefire-reports/
 
 ## API
 
