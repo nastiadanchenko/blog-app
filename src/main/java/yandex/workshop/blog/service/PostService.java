@@ -68,7 +68,7 @@ public class PostService {
             new IllegalArgumentException("No post with id " + id));
         post.setLikesCount(post.getLikesCount() + 1);
 
-        postRepository.incrementLickCount(id, post.getLikesCount());
+        postRepository.incrementLikesCount(id, post.getLikesCount());
         return post.getLikesCount();
     }
 

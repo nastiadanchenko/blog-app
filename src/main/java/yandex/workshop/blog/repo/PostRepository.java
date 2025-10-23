@@ -14,7 +14,7 @@ public interface PostRepository extends CrudRepository<Post, Long> {
 
     @Modifying
     @Query("UPDATE posts SET likes_count = :count WHERE id = :id")
-    void incrementLickCount(@NonNull @Param("id") Long id, @NonNull @Param("count") Integer count);
+    void incrementLikesCount(@NonNull @Param("id") Long id, @NonNull @Param("count") Integer count);
 
     @Modifying
     @Query("UPDATE posts SET comment_count = :count WHERE id = :id")

@@ -144,7 +144,7 @@ public class DataBaseTest {
         @DisplayName("incrementLikeCount() — должен увеличивать количество лайков")
         void incrementLikesCount_ShouldUpdateColumn() {
 
-            postRepository.incrementLickCount(postId, 5);
+            postRepository.incrementLikesCount(postId, 5);
 
             Integer count = jdbcTemplate.queryForObject(
                 "SELECT likes_count FROM posts WHERE id = ?",

@@ -22,8 +22,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.test.autoconfigure.webservices.server.WebServiceServerTest;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.web.multipart.MultipartFile;
 import yandex.workshop.blog.dto.CommentDTO;
 import yandex.workshop.blog.dto.PostDTO;
@@ -154,7 +152,7 @@ public class PostServiceTest {
             Integer newCount = postService.incrementLikeCount(1L);
 
             assertEquals("Likes count ", 4, newCount);
-            verify(postRepository).incrementLickCount(1L, 4);
+            verify(postRepository).incrementLikesCount(1L, 4);
         }
 
         // ---------- incrementCommentCount ----------
