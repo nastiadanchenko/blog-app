@@ -66,7 +66,7 @@ public class PostController {
     @PostMapping("/{id}/likes")
     public ResponseEntity<Integer> likePost(@PathVariable("id") Long id) {
         return ResponseEntity.ok()
-            .body(postService.incrementLike(id));
+            .body(postService.incrementLikeCount(id));
     }
 
     @GetMapping("/{id}/comments")

@@ -1,0 +1,56 @@
+# Конфигурация для профиля по умолчанию
+spring:
+  application:
+    name: blog-app-spring-boot
+  config:
+    activate:
+      on-profile: default
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/blog
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+logging:
+  level:
+    org.springframework: DEBUG
+    org.springframework.boot.context: DEBUG
+    org.springframework.boot: debug
+    org.springframework.jdbc.core: DEBUG
+
+server:
+  port: 8080
+
+
+---
+# Конфигурация для тестового профиля
+spring:
+  config:
+    activate:
+      on-profile: test
+
+  datasource:
+    url: "jdbc:h2:mem:testdb;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH"
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:test-schema.sql
+      encoding: UTF-8
+
+logging:
+  level:
+    org.springframework: DEBUG
+    org.springframework.boot.context: DEBUG
+    org.springframework.boot: debug
+    org.springframework.jdbc.core: DEBUG
+    org.springframework.jdbc.datasource.init: DEBUG
+    org.springframework.boot.autoconfigure.sql.init: DEBUG
